@@ -108,6 +108,17 @@ In [SOC](https://github.com/Yassinewex/SOC), open **Journaux → Importer**, cho
 
 ---
 
+## 🧩 With my other projects
+
+| Project | Its part |
+|---|---|
+| 🎣 [**Phishing-Analyzer**](https://github.com/Yassinewex/Phishing-Analyzer) | Reads a suspicious email, says why it is phishing, and writes the rules to find who clicked |
+| 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | Runs these rules, and its own, on Windows events, and proves that attacks are detected |
+| 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
+| 🏢 **Active Directory lab** | The Windows network to protect |
+
+---
+
 ## ✅ Tests
 
 Each change is tested on GitHub's Windows Server machines:
