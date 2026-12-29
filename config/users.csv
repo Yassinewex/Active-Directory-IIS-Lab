@@ -1,0 +1,6 @@
+GivenName,Surname,SamAccountName,Department,Title,RoleGroup
+Test,User,testuser,Project,Test account,GG_ProjetTeam
+Lina,Tazi,ltazi,Project,Developer,GG_ProjetTeam
+Karim,Bennani,kbennani,Project,Network engineer,GG_ProjetTeam
+Amina,Idrissi,aidrissi,Management,Project manager,GG_Managers
+Omar,Haddad,ohaddad,IT,Support technician,GG_Helpdesk

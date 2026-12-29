@@ -1,0 +1,45 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-server:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Active Directory tools and test modules
+        run: |
+          Install-WindowsFeature RSAT-AD-PowerShell, RSAT-AD-Tools, GPMC | Format-List Success, ExitCode
+          [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+          Install-PackageProvider NuGet -Force | Out-Null
+          Install-Module Pester -MinimumVersion 5.5 -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -Force
+      - name: Script analysis
+        run: |
+          $r = Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Warning, Error
+          $r | Format-Table -AutoSize | Out-String -Width 200
+          if ($r) { exit 1 }
+      - name: Unit tests
+        run: |
+          Import-Module Pester -MinimumVersion 5.5
+          Invoke-Pester tests -CI -Output Detailed
+      - name: Real run on this server
+        run: .\tests\Integration.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.os }}
+          path: artifacts
