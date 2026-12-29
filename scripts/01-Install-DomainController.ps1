@@ -32,7 +32,7 @@ if ($ConfigureNetwork) {
     }
     elseif ($PSCmdlet.ShouldProcess($net.InterfaceAlias, "Set static address $($net.IPAddress)")) {
         Set-NetIPInterface -InterfaceAlias $net.InterfaceAlias -AddressFamily IPv4 -Dhcp Disabled
-        $current | Remove-NetIPAddress -Confirm:$false
+        $current | Remove-NetIPAddress -Confirm:$false -ErrorAction SilentlyContinue   # may be gone with DHCP
         Get-NetRoute -InterfaceAlias $net.InterfaceAlias -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue | Remove-NetRoute -Confirm:$false
         New-NetIPAddress -InterfaceAlias $net.InterfaceAlias -IPAddress $net.IPAddress -PrefixLength $net.PrefixLength -DefaultGateway $net.Gateway | Out-Null
         Set-DnsClientServerAddress -InterfaceAlias $net.InterfaceAlias -ServerAddresses '127.0.0.1'

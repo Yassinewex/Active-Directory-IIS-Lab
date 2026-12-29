@@ -66,20 +66,27 @@ Assert 'security headers are sent'             ($headers['Strict-Transport-Secur
 
 # --- Audit: failed sign-ins must reach the export file
 1..6 | ForEach-Object { try { Start-Process cmd.exe -Credential (New-Object pscredential "$env:COMPUTERNAME\stranger", (ConvertTo-LabSecureString 'wrong-password')) -WorkingDirectory C:\Windows } catch { $null = $_ } }
+New-LocalUser 'newcomer' -Password (ConvertTo-LabSecureString (New-LabPassword)) | Out-Null
 Start-Sleep 3
 & "$scripts\Export-SecurityEvents.ps1" -Hours 1 -Path (Join-Path $out 'windows_security.json')
 $events = Get-Content (Join-Path $out 'windows_security.json') -Raw | ConvertFrom-Json
 Assert 'failed sign-ins are exported'  (@($events | Where-Object { $_.EventID -eq 4625 -and $_.TargetUserName -eq 'stranger' }).Count -ge 5)
-Assert 'new accounts are exported'     (@($events | Where-Object EventID -eq 4720).Count -ge 0)
+Assert 'new accounts are exported'     (@($events | Where-Object { $_.EventID -eq 4720 -and $_.TargetUserName -eq 'newcomer' }).Count -eq 1)
 
 # --- Health check, then pictures of the site and the report
-& "$scripts\Test-Lab.ps1" -ConfigPath $ci -Section Share, Web, Security -ReportPath (Join-Path $out 'lab-report.html') | Format-Table -AutoSize | Out-String -Width 160 | Tee-Object (Join-Path $out 'test-lab.txt')
+& "$scripts\Test-Lab.ps1" -ConfigPath $ci -Section Share, Web, Security -ReportPath (Join-Path $out 'lab-report.html') | Format-Table -AutoSize | Out-String -Width 120
 $health = $LASTEXITCODE
 $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
-Add-LocalGroupMember $cfg.Web.AccessGroup $env:USERNAME
-$shots = @{ 'intranet.png' = 'https://localhost/'; 'lab-report.png' = ([Uri](Join-Path $out 'lab-report.html').ToString()).AbsoluteUri }
-foreach ($s in $shots.GetEnumerator()) {
-    $a = '--headless=new', '--disable-gpu', '--ignore-certificate-errors', '--auth-server-allowlist=localhost', '--hide-scrollbars', '--window-size=1280,800', '--virtual-time-budget=3000', "--user-data-dir=$env:RUNNER_TEMP\edge-$($s.Key)", "--screenshot=$out\$($s.Key)", $s.Value
-    Start-Process $edge $a -Wait
+$m = $people.member.GetNetworkCredential()
+$shots = [ordered]@{
+    'intranet.png'   = "https://$($m.UserName):$([Uri]::EscapeDataString($m.Password))@localhost/"
+    'lab-report.png' = ([Uri](Join-Path $out 'lab-report.html')).AbsoluteUri
+}
+foreach ($name in $shots.Keys) {
+    # The current account is not in the group, so its own sign-in must not be used.
+    $a = '--headless=new', '--disable-gpu', '--ignore-certificate-errors', '--auth-server-allowlist=none.invalid', '--hide-scrollbars', '--window-size=1280,800', "--user-data-dir=$env:RUNNER_TEMP\edge-$name", "--screenshot=$out\$name", $shots[$name]
+    $p = Start-Process $edge $a -PassThru
+    if (-not $p.WaitForExit(40000)) { $p.Kill() }
+    Assert "picture $name is saved" (Test-Path "$out\$name")
 }
 Assert 'health check passes' ($health -eq 0)

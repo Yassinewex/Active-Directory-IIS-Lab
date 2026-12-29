@@ -6,20 +6,21 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: powershell
+
 jobs:
-  windows-server:
-    name: ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2022, windows-2025]
-    defaults:
-      run:
-        shell: powershell
+  scripts:
+    name: Script analysis and unit tests
+    runs-on: windows-2022
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install the Active Directory tools and test modules
         run: |
           Install-WindowsFeature RSAT-AD-PowerShell, RSAT-AD-Tools, GPMC | Format-List Success, ExitCode
@@ -36,9 +37,20 @@ jobs:
         run: |
           Import-Module Pester -MinimumVersion 5.5
           Invoke-Pester tests -CI -Output Detailed
-      - name: Real run on this server
+
+  server:
+    name: Real run on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Share, web site and server security
         run: .\tests\Integration.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results-${{ matrix.os }}
