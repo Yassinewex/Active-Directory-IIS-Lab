@@ -42,13 +42,13 @@ It started as a [lab done by hand](docs/ORIGINAL_LAB.md), one command at a time.
 
 **2.** Look at [`config/lab.psd1`](config/lab.psd1): domain name, server name, network, groups. All settings are there.
 
-**3.** Run the scripts in order:
+**3.** Run the scripts in order. The first one restarts the server: run it again after each restart, until it says that the server is a domain controller. The second one shows each user's first password, once.
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 
-.\scripts\01-Install-DomainController.ps1 -ConfigureNetwork   # restarts, then run it again until the domain is ready
-.\scripts\02-New-DirectoryStructure.ps1 | Format-Table        # shows each user's first password, once
+.\scripts\01-Install-DomainController.ps1 -ConfigureNetwork
+.\scripts\02-New-DirectoryStructure.ps1 | Format-Table
 .\scripts\03-Set-FileShare.ps1
 .\scripts\04-Deploy-WebSite.ps1
 .\scripts\05-Set-SecurityBaseline.ps1
