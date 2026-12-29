@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" role="img" aria-label="People belong to role groups, role groups belong to resource groups, and only resource groups open the file share and the intranet">
+<style>.f{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 90;animation:m 2.8s linear infinite}.l{fill:none;stroke-width:1.5;opacity:.38}@keyframes m{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.f{animation:none;opacity:0}}.b{fill:#13233c;stroke:#2b4263}.n{fill:#eef4fd;font-size:16px;font-weight:600}.s{fill:#9fb4d0;font-size:13.5px}.h{fill:#c5d5ea;font-size:16px}</style>
+<rect width="1200" height="600" rx="16" fill="#0a1627"/>
+<text class="h" x="40" y="66">People</text>
+<text class="h" x="290" y="66">Role groups: who they are</text>
+<text class="h" x="580" y="66">Resource groups: what they open</text>
+<text class="h" x="890" y="66">Resources</text>
+<path class="l" d="M190 132C240.0 132 240.0 198 290 198" stroke="#4da3ff"/><path class="f" pathLength="100" d="M190 132C240.0 132 240.0 198 290 198" stroke="#4da3ff" style="animation-delay:-0.00s"/>
+<path class="l" d="M190 198C240.0 198 240.0 198 290 198" stroke="#4da3ff"/><path class="f" pathLength="100" d="M190 198C240.0 198 240.0 198 290 198" stroke="#4da3ff" style="animation-delay:-0.53s"/>
+<path class="l" d="M190 264C240.0 264 240.0 198 290 198" stroke="#4da3ff"/><path class="f" pathLength="100" d="M190 264C240.0 264 240.0 198 290 198" stroke="#4da3ff" style="animation-delay:-1.06s"/>
+<path class="l" d="M190 330C240.0 330 240.0 330 290 330" stroke="#f2a154"/><path class="f" pathLength="100" d="M190 330C240.0 330 240.0 330 290 330" stroke="#f2a154" style="animation-delay:-1.59s"/>
+<path class="l" d="M190 396C240.0 396 240.0 396 290 396" stroke="#4cc98a"/><path class="f" pathLength="100" d="M190 396C240.0 396 240.0 396 290 396" stroke="#4cc98a" style="animation-delay:-2.12s"/>
+<path class="l" d="M490 198C535.0 198 535.0 165 580 165" stroke="#4da3ff"/><path class="f" pathLength="100" d="M490 198C535.0 198 535.0 165 580 165" stroke="#4da3ff" style="animation-delay:-2.65s"/>
+<path class="l" d="M490 330C535.0 330 535.0 264 580 264" stroke="#f2a154"/><path class="f" pathLength="100" d="M490 330C535.0 330 535.0 264 580 264" stroke="#f2a154" style="animation-delay:-0.38s"/>
+<path class="l" d="M490 198C535.0 198 535.0 396 580 396" stroke="#4da3ff"/><path class="f" pathLength="100" d="M490 198C535.0 198 535.0 396 580 396" stroke="#4da3ff" style="animation-delay:-0.91s"/>
+<path class="l" d="M490 330C535.0 330 535.0 396 580 396" stroke="#f2a154"/><path class="f" pathLength="100" d="M490 330C535.0 330 535.0 396 580 396" stroke="#f2a154" style="animation-delay:-1.44s"/>
+<path class="l" d="M490 396C535.0 396 535.0 396 580 396" stroke="#4cc98a"/><path class="f" pathLength="100" d="M490 396C535.0 396 535.0 396 580 396" stroke="#4cc98a" style="animation-delay:-1.97s"/>
+<path class="l" d="M800 165C845.0 165 845.0 202 890 202" stroke="#4da3ff"/><path class="f" pathLength="100" d="M800 165C845.0 165 845.0 202 890 202" stroke="#4da3ff" style="animation-delay:-2.50s"/>
+<path class="l" d="M800 264C845.0 264 845.0 226 890 226" stroke="#f2a154"/><path class="f" pathLength="100" d="M800 264C845.0 264 845.0 226 890 226" stroke="#f2a154" style="animation-delay:-0.23s"/>
+<path class="l" d="M800 396C845.0 396 845.0 396 890 396" stroke="#9fb4d0"/><path class="f" pathLength="100" d="M800 396C845.0 396 845.0 396 890 396" stroke="#9fb4d0" style="animation-delay:-0.76s"/>
+<rect class="b" x="40" y="112.0" width="150" height="40" rx="9"/>
+<text class="n" x="56" y="137.5">testuser</text>
+<rect class="b" x="40" y="178.0" width="150" height="40" rx="9"/>
+<text class="n" x="56" y="203.5">ltazi</text>
+<rect class="b" x="40" y="244.0" width="150" height="40" rx="9"/>
+<text class="n" x="56" y="269.5">kbennani</text>
+<rect class="b" x="40" y="310.0" width="150" height="40" rx="9"/>
+<text class="n" x="56" y="335.5">aidrissi</text>
+<rect class="b" x="40" y="376.0" width="150" height="40" rx="9"/>
+<text class="n" x="56" y="401.5">ohaddad</text>
+<rect class="b" x="290" y="171.0" width="200" height="54" rx="9" style="stroke:#4da3ff"/>
+<text class="n" x="306" y="195">GG_ProjetTeam</text><text class="s" x="306" y="214">Project members</text>
+<rect class="b" x="290" y="303.0" width="200" height="54" rx="9" style="stroke:#f2a154"/>
+<text class="n" x="306" y="327">GG_Managers</text><text class="s" x="306" y="346">Project managers</text>
+<rect class="b" x="290" y="369.0" width="200" height="54" rx="9" style="stroke:#4cc98a"/>
+<text class="n" x="306" y="393">GG_Helpdesk</text><text class="s" x="306" y="412">First-level support</text>
+<rect class="b" x="580" y="138.0" width="220" height="54" rx="9"/>
+<text class="n" x="596" y="162">DL_ProjetPartage_RW</text><text class="s" x="596" y="181">Modify</text>
+<rect class="b" x="580" y="237.0" width="220" height="54" rx="9"/>
+<text class="n" x="596" y="261">DL_ProjetPartage_R</text><text class="s" x="596" y="280">Read only</text>
+<rect class="b" x="580" y="369.0" width="220" height="54" rx="9"/>
+<text class="n" x="596" y="393">DL_Intranet_Access</text><text class="s" x="596" y="412">Open the site</text>
+<rect class="b" x="890" y="176.0" width="270" height="76" rx="9"/>
+<text class="n" x="906" y="211">\\SRV-DC01\ProjetPartage</text><text class="s" x="906" y="230">Encrypted file share</text>
+<rect class="b" x="890" y="358.0" width="270" height="76" rx="9"/>
+<text class="n" x="906" y="393">https://intranet.lab.local</text><text class="s" x="906" y="412">IIS site, Windows sign-in required</text>
+<path d="M40 484H1160" stroke="#22375a"/><text class="n" x="40" y="526">Every sign-in and account change is recorded</text><text class="s" x="40" y="550">Windows security log, exported to JSON, then analysed in the SOC platform</text>
+<text class="s" x="1160" y="526" text-anchor="end">Security GPO on the whole domain</text><text class="s" x="1160" y="550" text-anchor="end">Lockout after 5 wrong passwords</text></svg>

@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Share, web site and server security
-        run: .\tests\Integration.ps1
+        run: .\tests\Integration.ps1 -Pictures:('${{ matrix.os }}' -eq 'windows-2022')
       - uses: actions/upload-artifact@v7
         if: always()
         with:

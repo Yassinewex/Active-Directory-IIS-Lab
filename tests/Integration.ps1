@@ -2,6 +2,7 @@
     Runs the share, web and server security scripts for real, on a disposable Windows Server
     (GitHub Actions). Local groups stand in for the domain groups. Do not run it on your own computer.
 #>
+param([switch]$Pictures)
 $ErrorActionPreference = 'Stop'
 if (-not $env:GITHUB_ACTIONS) { throw 'Only for a disposable GitHub Actions server.' }
 $root = Split-Path $PSScriptRoot
@@ -73,20 +74,23 @@ $events = Get-Content (Join-Path $out 'windows_security.json') -Raw | ConvertFro
 Assert 'failed sign-ins are exported'  (@($events | Where-Object { $_.EventID -eq 4625 -and $_.TargetUserName -eq 'stranger' }).Count -ge 5)
 Assert 'new accounts are exported'     (@($events | Where-Object { $_.EventID -eq 4720 -and $_.TargetUserName -eq 'newcomer' }).Count -eq 1)
 
-# --- Health check, then pictures of the site and the report
+# --- Health check
 & "$scripts\Test-Lab.ps1" -ConfigPath $ci -Section Share, Web, Security -ReportPath (Join-Path $out 'lab-report.html') | Format-Table -AutoSize | Out-String -Width 120
-$health = $LASTEXITCODE
-$edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
-$m = $people.member.GetNetworkCredential()
-$shots = [ordered]@{
-    'intranet.png'   = "https://$($m.UserName):$([Uri]::EscapeDataString($m.Password))@localhost/"
-    'lab-report.png' = ([Uri](Join-Path $out 'lab-report.html')).AbsoluteUri
+Assert 'health check passes' ($LASTEXITCODE -eq 0)
+
+# --- Pictures for the README, not a test
+if ($Pictures) {
+    $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+    $m = $people.member.GetNetworkCredential()
+    $shots = [ordered]@{
+        'intranet.png'   = "https://$($m.UserName):$([Uri]::EscapeDataString($m.Password))@localhost/"
+        'lab-report.png' = ([Uri](Join-Path $out 'lab-report.html')).AbsoluteUri
+    }
+    foreach ($name in $shots.Keys) {
+        # The current account is not in the group, so its own sign-in must not be used.
+        $a = '--headless=new', '--disable-gpu', '--ignore-certificate-errors', '--auth-server-allowlist=none.invalid', '--hide-scrollbars', '--window-size=1280,800', "--user-data-dir=$env:RUNNER_TEMP\edge-$name", "--screenshot=$out\$name", $shots[$name]
+        $p = Start-Process $edge $a -PassThru
+        if (-not $p.WaitForExit(40000)) { $p.Kill() }
+        Assert "picture $name is saved" (Test-Path "$out\$name")
+    }
 }
-foreach ($name in $shots.Keys) {
-    # The current account is not in the group, so its own sign-in must not be used.
-    $a = '--headless=new', '--disable-gpu', '--ignore-certificate-errors', '--auth-server-allowlist=none.invalid', '--hide-scrollbars', '--window-size=1280,800', "--user-data-dir=$env:RUNNER_TEMP\edge-$name", "--screenshot=$out\$name", $shots[$name]
-    $p = Start-Process $edge $a -PassThru
-    if (-not $p.WaitForExit(40000)) { $p.Kill() }
-    Assert "picture $name is saved" (Test-Path "$out\$name")
-}
-Assert 'health check passes' ($health -eq 0)
