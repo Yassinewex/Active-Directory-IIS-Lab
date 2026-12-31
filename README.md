@@ -120,6 +120,7 @@ In [SOC](https://github.com/Yassinewex/SOC), open **Journaux → Importer**, cho
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
 | 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks this lab step by step and measures what the detection rules catch |
 | 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | Scans a cloud for misconfigurations and fixes them before an attack (CSPM) |
+| 🔐 [**DevSecOps-Pipeline**](https://github.com/Yassinewex/DevSecOps-Pipeline) | Blocks vulnerable code before it ships: SAST, deps, containers (DevSecOps) |
 | 🏢 **Active Directory lab** | The Windows network to protect |
 
 ---
