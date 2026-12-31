@@ -118,6 +118,7 @@ In [SOC](https://github.com/Yassinewex/SOC), open **Journaux → Importer**, cho
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | Runs these rules, and its own, on Windows events, and proves that attacks are detected |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
+| 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks this lab step by step and measures what the detection rules catch |
 | 🏢 **Active Directory lab** | The Windows network to protect |
 
 ---
