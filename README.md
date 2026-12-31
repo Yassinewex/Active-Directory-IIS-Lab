@@ -119,6 +119,7 @@ In [SOC](https://github.com/Yassinewex/SOC), open **Journaux → Importer**, cho
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | Watches Azure and Microsoft 365 with Microsoft Sentinel, together with the servers of the office |
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | Receives the alerts, for triage and investigation |
 | 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | Attacks this lab step by step and measures what the detection rules catch |
+| 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | Scans a cloud for misconfigurations and fixes them before an attack (CSPM) |
 | 🏢 **Active Directory lab** | The Windows network to protect |
 
 ---
